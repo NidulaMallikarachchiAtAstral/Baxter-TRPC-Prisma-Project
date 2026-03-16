@@ -4,6 +4,7 @@ import "./globals.css";
 import { TRPCReactProvider } from "@/lib/trpc/client";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { getQueryClient } from "@/lib/trpc/server";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +34,7 @@ export default function RootLayout({
       >
         <TRPCReactProvider>
           <HydrationBoundary state={dehydrate(queryClient)}>
-            {children}
+            <TooltipProvider>{children}</TooltipProvider>
           </HydrationBoundary>
         </TRPCReactProvider>
       </body>
