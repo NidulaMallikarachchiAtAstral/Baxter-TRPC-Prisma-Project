@@ -1,8 +1,9 @@
-export default function Home() {
+import Test from "./test";
 
+export default function Home() {
   return (
     <div>
-      <p>Test</p>
+      <Test />
     </div>
   );
 }
